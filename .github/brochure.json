@@ -1,0 +1,63 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mindattic/MindAttic.Agency/main/shared/brochure/brochure.schema.json",
+  "name": "HARE",
+  "kind": "game",
+  "tagline": "A robot rabbit, an asteroid field, and a sky full of swarms.",
+  "summary": "A Unity 6 rebuild of HARE, a GameMaker 8.1 arcade shoot-'em-up: fly a robotic rabbit through low orbit, perch on drifting rocks to dig in and fire, and fight through ten levels to the Scrap Mental boss.",
+  "pitchTitle": "Fly, land, dig in, leap",
+  "pitch": [
+    "The ship flies on its own heading. A and D turn it, boost and brake burn a shared energy bar, and mines drop behind you. Land on a rock and the rabbit perches: from there it raises a shield wall and opens up with its ground weapons, vulcan, laser, railgun, shotgun and flamer, at the swarms pouring out of spinning vortices. Then it leaps off to fly again.",
+    "The rocks are part of the fight. They drift and spin, darken under fire, heal, and break apart into flotsam, so the ground you perch on is always changing. Ten levels run across an open arena, a vertical shaft and a side-scroll stage, with a story, a map of missions and a garage of upgrades between them, building to the Scrap Mental boss.",
+    "The original was functionally complete but had hit the limits of GameMaker. This rebuild brings every room across to Unity 6 with the original's sprites, sounds and fonts, keeps the gameplay, and makes the parts that never worked behave the way they were meant to, like a garage whose upgrades are actually saved and actually change your weapons."
+  ],
+  "audience": [
+    { "title": "Arcade shooter fans", "text": "Twin-mode combat: dogfight in the air, then plant yourself on a rock and hold off a swarm." },
+    { "title": "Campaign players", "text": "A typed story, a turning world map of missions, upgrades to buy, and a boss locked until everything else is won." },
+    { "title": "Score chasers", "text": "Quick-start levels, an enemy generator mode and an empty level for practice, with points floating up from every kill." },
+    { "title": "Unity developers", "text": "A large GameMaker game rebuilt on an engine-free Core with seeded randomness, data-driven enemies and an import pipeline for GML assets." }
+  ],
+  "features": [
+    { "title": "Two ways to fight", "text": "In the air: rockets and mines. Perched on a rock: a shield wall and ground weapons from vulcan and laser to railgun, shotgun and flamethrower." },
+    { "title": "A living rock field", "text": "Rocks drift, spin, darken under fire, heal and break into flotsam, and new ones replace the old." },
+    { "title": "Swarms from the vortices", "text": "Insects, daggers, hydras, sawblades, phalanxes, wraiths, mimics, trilobytes and worms pour out of spinning vortices and wormholes." },
+    { "title": "A full campaign", "text": "The story types itself out over a rising earth, then a turning map launches missions; the boss unlocks once every other mission is won, and wins are saved." },
+    { "title": "A garage that works", "text": "Spend skill points on weapon upgrades; every purchase is saved in your campaign and changes how your guns fire." },
+    { "title": "Ten levels, three kinds of stage", "text": "An open arena, a vertical shaft and a side-scroll stage, with objectives for points, time limits, kills or survival, and weather from rain to fog." },
+    { "title": "The Scrap Mental boss", "text": "The finale: a boss wrapped in 36 armour plates and grappling harpoons, plates you can shoot loose and send flying." },
+    { "title": "The original's art and sound", "text": "All 213 sprites, 18 backgrounds, 75 sounds and eight fonts imported straight from the GameMaker project." },
+    { "title": "Online play", "text": "An online scene on the shared Unity.Multiplayer kit: Host, Join by IP, Join by code or Play solo, with every ship in one shared world." }
+  ],
+  "stepsTitle": "A mission",
+  "steps": [
+    { "title": "Pick a target", "text": "Turn the earth on the map until a mission marker lines up, then launch from the USS Warren." },
+    { "title": "Fly in", "text": "Steer, boost and brake through the rock field, dropping mines and firing rockets." },
+    { "title": "Perch and hold", "text": "Land on a rock, raise the shield and cut down the swarm with your ground weapons." },
+    { "title": "Complete the objective", "text": "Hit the score, beat the clock, defeat the target or survive, then upgrade in the garage." }
+  ],
+  "quickstart": {
+    "title": "Build and play it",
+    "text": "Needs Unity 6000.4.3f1 and the .NET SDK, with Unity.Multiplayer, MindAttic.Components and Unity.Shared cloned beside the repo. Close the Editor first.",
+    "lang": "powershell",
+    "code": "git clone https://github.com/mindattic/Unity.Rea.Hare.git\ncd Unity.Rea.Hare\npowershell -File tools/build.ps1\npowershell -File tools/play.ps1 -Sound"
+  },
+  "stack": ["Unity 6", "C#", "URP 2D", "Input System", "UI Toolkit", "NUnit"],
+  "ecosystem": {
+    "text": [
+      "Hare is one of MindAttic's Unity.Rea games: faithful Unity 6 resurrections of older prototypes, rebuilt with an engine-free tested Core, content and tuning as validated data and scenes composed in code, keeping the original's play and fixing only its bugs.",
+      "It runs on the shared MindAttic Unity kit for player profiles, UI, capture and online play."
+    ],
+    "related": [
+      { "name": "Unity.Multiplayer", "text": "The networking kit behind online play" },
+      { "name": "Unity.Shared", "text": "Profiles, volume and campaign saves" },
+      { "name": "MindAttic.Media.Capture", "text": "Screenshots of scripted runs" },
+      { "name": "Unity.Rea.Ricochet", "text": "Another GameMaker game, rebuilt with real multiplayer" }
+    ]
+  },
+  "status": {
+    "stage": "Active development",
+    "headline": "Built on main; confirming the Release build",
+    "text": "Title, story, map, the ten levels, the boss, the garage and the HUD are all built on main. The remaining work is fixing any bugs a play-through turns up and confirming a deployed Windows Release player from the title to game over or victory.",
+    "milestone": "A faithful, playable Windows Release build: title, campaign through the levels, game over or victory."
+  },
+  "callToAction": "Launch the patrol"
+}
