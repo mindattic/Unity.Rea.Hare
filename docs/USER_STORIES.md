@@ -283,10 +283,10 @@ _Nothing recorded yet._
 | U.HARE-T136 | 2026-11-24 | chore | closed | tools/capture.ps1 writes to R:\MindAttic\Media\Capture | 7b5c049 |
 | U.HARE-T137 | 2026-11-26 | feature | open | Unity.Rea.Hare: adopt (or confirm) the shared run menu over deploy-lib.ps1 Publish-Unity, run Redeploy, and confirm the Development (Debug) and Release Windows players land and start at R:\MindAttic\Apps\Unity.Rea.Hare\Debug and \Release; repoint anything in the repo still naming an old build path. Outcome: both players exist under R: and launch | — |
 | U.HARE-T138 | 2026-11-27 | feature | open | Confirmed bugs fixed and a recorded Release play-through that matches the original | — |
-| U.HARE-T139 | 2026-11-27 | feature | open | Fix every confirmed bug without changing gameplay | — |
+| U.HARE-T139 | 2026-11-27 | feature | open | Every confirmed bug fixed without changing the original gameplay | — |
 | U.HARE-T140 | 2026-11-27 | feature | open | The deployed Release player played start to finish against RECONSTRUCTION | — |
-| U.HARE-T141 | 2026-11-27 | feature | open | Players deployed on R: and the owner sign-off | — |
-| U.HARE-T142 | 2026-11-27 | feature | open | Debug and Release players deploy to R:\MindAttic\Apps and launch | — |
+| U.HARE-T141 | 2026-11-27 | feature | open | Installed Windows players and the owner's sign-off | — |
+| U.HARE-T142 | 2026-11-27 | feature | open | Debug and Release Windows players install through the shared run menu and launch | — |
 | U.HARE-T143 | 2026-11-27 | feature | open | The owner plays the Release player end to end | — |
 | U.HARE-T144 | 2026-11-27 | chore | open | Play the Release player from R:\MindAttic\Apps\Unity.Rea.Hare\Release start to finish (title, campaign through the levels, game over or victory) against docs/RECONSTRUCTION.md, record the run and its evidence in RECONSTRUCTION.md, and file a fix task under Port bug fixes for each gap | — |
 | U.HARE-T145 | 2026-11-27 | chore | open | OWNER ACTION, not for agents: play the Release player from R:\MindAttic\Apps\Unity.Rea.Hare\Release end to end (title, campaign through the levels, game over or victory) and sign off the faithful-port milestone, or file what is wrong | — |
@@ -381,8 +381,8 @@ _Nothing recorded yet._
 | U.HARE-T234 | 2026-11-30 | feature | closed | As a developer, the game is verified by play: PlayMode tests and a scripted run drive the real game and capture screenshots of every room | built: legacy story U.HARE-US-S1 (done in USER_STORIES.md) |
 | U.HARE-T235 | 2026-11-30 | feature | closed | As a player, I can install and launch a polished Windows build with the right name, icon, resolution and settings, so the proof of concept is complete | built: legacy story U.HARE-US-S2 (done in USER_STORIES.md) |
 | U.HARE-T236 | 2026-11-30 | feature | open | Finish the content-as-data law: every enemy kind's numbers live in EnemyCatalog, none in code | — |
-| U.HARE-T237 | 2026-11-30 | feature | open | Each enemy kind reads its speeds, alarms and hit rules from validated data | — |
-| U.HARE-T238 | 2026-11-30 | feature | open | As a designer, each enemy kind's movement speeds, alarms and hit rules come from EnemyCatalog, validated on load, so no enemy number is a literal in its *Enemy or *Body class (BIBLE content-as-data table, the partial enemies row); values match the original exactly | — |
+| U.HARE-T237 | 2026-11-30 | feature | open | Enemy rules held in data rather than code | — |
+| U.HARE-T238 | 2026-11-30 | feature | open | As a maintainer, every enemy number lives in one data table, so tuning never touches code. Acceptance: given an enemy, when its numbers change in data, then the game uses them with no code change | — |
 | U.HARE-T239 | 2026-11-30 | feature | open | Weapons, health, the world, the boss and the session run under the one authority, local play unchanged | — |
 | U.HARE-T240 | 2026-11-30 | feature | open | Weapons, ammo, loadouts, health, shield, death and respawn run on the server authority | — |
 | U.HARE-T241 | 2026-11-30 | feature | open | As an online player, my air and ground weapons, ammo and loadout cycling run on the server's SharedWorld through the same Core commands local play sends, and every peer sees my shots | — |
@@ -395,5 +395,5 @@ _Nothing recorded yet._
 | U.HARE-T248 | 2026-11-30 | feature | open | As online players, we start a campaign level together, share its objective and time limit, see the level results and return to the map together | — |
 | U.HARE-T249 | 2026-11-30 | feature | open | As the owner, the dedicated server with HareBot seats plays a full level start to finish in the headless run, so online play is shown working, not claimed | — |
 | U.HARE-T250 | 2026-11-30 | feature | open | Online fit and finish, docs current, the owner's sign-off | — |
-| U.HARE-T251 | 2026-11-30 | feature | open | As a maintainer, the BIBLE, RECONSTRUCTION and overview describe the finished online game, and run.ps1 -Redeploy puts both players on R: with Online.unity | — |
-| U.HARE-T252 | 2026-11-30 | feature | open | OWNER ACTION, not for agents: two Release players on R: play a campaign level together online and the local game still plays as the original; sign off the finished product or file what is wrong | — |
+| U.HARE-T251 | 2026-11-30 | feature | open | As a maintainer, the docs describe the finished online game and both installed players include online play | — |
+| U.HARE-T252 | 2026-11-30 | feature | open | OWNER ACTION, not for agents: two installed Release players play a campaign level together online and the local game still plays as the original; sign off the finished product or file what is wrong | — |

@@ -10,6 +10,7 @@ status: living
 > in the tree. `docs/RELEASE.md` says which part of this the current milestone delivers.
 
 ## 1. Product definition
+A **product** in `docs/ECOSYSTEM.md` (Games): a Unity.Rea faithful port; owner rule: fix bugs only, never change the gameplay.
 A faithful Unity 6 rebuild of the GameMaker 8.1 arcade shoot-'em-up *HARE* (*H.O.P., High Orbit Patrol*): a robotic
 rabbit flies, perches and fights in low orbit over a drifting asteroid field, through a ten-level campaign, quick play
 and the enemy generator. It is for the owner and friends who want the original back. The finished product is the
@@ -151,7 +152,7 @@ same boss as U.HARE-US-R3 and is carried by R3's ticket.
 ### E4. Faithful port — U.HARE-T138 — MS-73
 Confirmed bugs fixed and a recorded Release play-through that matches the original.
 
-#### F4.1 Port bug fixes — U.HARE-T139 — MS-73
+#### F4.1 Faithful play without bugs — U.HARE-T139 — MS-73
 - **S4.1.1 F1 during a rebinding** — U.HARE-T123 — MS-73. As a player, pressing F1 (or any key bound to Fullscreen)
   while a binding listens rebinds it without toggling the window. Acceptance: given the Controls screen listening,
   when F1 is pressed, then the window mode is unchanged and F1 is bound.
@@ -166,7 +167,7 @@ Confirmed bugs fixed and a recorded Release play-through that matches the origin
 ### E5. Windows release — U.HARE-T141 — MS-73
 Players deployed on R: and the owner's sign-off; MS-73's polish-and-release epic.
 
-#### F5.1 Players on R: — U.HARE-T142 — MS-73
+#### F5.1 Installed Windows players — U.HARE-T142 — MS-73
 - **S5.1.1 Debug and Release players deployed** — U.HARE-T137 — MS-73. Acceptance: `run.ps1 -Redeploy` puts both
   players under `R:\MindAttic\Apps\Unity.Rea.Hare` and both launch.
 
@@ -177,8 +178,8 @@ Players deployed on R: and the owner's sign-off; MS-73's polish-and-release epic
 ### E6. Enemy tuning in data — U.HARE-T236 — MS-138
 Finish the content-as-data law: every enemy kind's numbers live in EnemyCatalog, none in code.
 
-#### F6.1 Enemy rules from EnemyCatalog — U.HARE-T237 — MS-138
-- **S6.1.1 Enemy numbers in EnemyCatalog** — U.HARE-T238 — MS-138. As a designer, each enemy kind's movement speeds,
+#### F6.1 Enemy rules held in data — U.HARE-T237 — MS-138
+- **S6.1.1 Every enemy number from data** — U.HARE-T238 — MS-138. As a designer, each enemy kind's movement speeds,
   alarms and hit rules come from EnemyCatalog, validated on load. Acceptance: no enemy number is a literal in an
   `*Enemy` or `*Body` class, and every value equals the original's.
 
@@ -220,6 +221,7 @@ in order (each `requires` the one before).
 - Local play never loads a NetworkManager; online play is a separate scene beside it.
 
 ## 6. Interfaces and dependencies
+- Platform repos used, by concern (`docs/ECOSYSTEM.md` §2.1): engine kits: Unity.Shared (profiles, settings, headless mode) and Unity.Multiplayer (online host and join); shipping: the shared run menu. Installed players require Unity.Shared's stable package (MAU-T25); online play requires Unity.Multiplayer release 3 (UM-T98).
 - Uses Unity.Multiplayer (net front end, authority, bots), Unity.Shared (profiles, settings, launcher), MindAttic
   Components (UI), MindAttic.Media.Capture (screens), the shared run menu in MindAttic.Agency's deploy-lib.
 - Source of truth: the original gmlHARE/gmlRabbit projects, recorded in RECONSTRUCTION.md. Nothing consumes it.
@@ -233,3 +235,4 @@ in order (each `requires` the one before).
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from README, BIBLE, RECONSTRUCTION, AGENTS.md, the code and the ticket history; 66 built legacy stories filed as closed tickets; MS-138 planned from the BIBLE's Online target ("only flight is online so far") and the content-as-data partial row. The owner may confirm MS-138 | MAT-T379 |
+| 2026-11-30 | MAT-T462 source-to-sea pass: 4 renamed (renamed to capabilities (features named for an install path or an activity), summaries stripped of paths, scripts and class names), 0 buckets dissolved, 12 requires added (2 cross-repo to the Unity platform kits), 0 platform re-points (the game already uses the owner kits; links make the order explicit); U.HARE-T236 keeps a single feature on purpose: holding enemy rules in data is one capability | MAT-T473 |
