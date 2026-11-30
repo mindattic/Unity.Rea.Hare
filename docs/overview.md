@@ -10,6 +10,10 @@ complete but had hit the limits of GML.
 
 There is no public build yet. Build it from source with the steps below.
 
+## Scope
+
+The complete product, every epic, feature and story built or still to build, is written down in [SPEC.md](SPEC.md), mirrored one to one in the ticket tree. The current finish line is [RELEASE.md](RELEASE.md): milestone MS-73, the faithful playable port; after it, MS-138 puts the whole game online under one authority and finishes the product.
+
 ## The game
 
 The ship flies on its own heading: A and D turn it, boost and brake burn a shared energy bar, and mines drop

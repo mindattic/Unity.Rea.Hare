@@ -31,9 +31,11 @@ A Unity 6 rebuild of the GameMaker 8.1 arcade shoot-'em-up *HARE* (*H.O.P., High
 | 800 | U.HARE-T141 Windows release | Players deployed on R:, owner sign-off | U.HARE-T142 Players on R: (890), U.HARE-T143 Owner sign-off (880) |
 
 ## 5. Out of scope (not before this milestone)
-- Any change or improvement to gameplay, controls feel or content: the owner rule is resurrect the original faithfully and fix bugs only.
-- New enemies, levels, weapons or modes beyond the original.
-- Mobile, console or store builds.
+- Deferred to the next milestone, MS-138 "Unity.Rea.Hare online: the whole game under one authority" (planned,
+  approved): enemy tuning moved into EnemyCatalog (U.HARE-T236) and the rest of online play beyond flight
+  (U.HARE-T239). See `docs/SPEC.md` §7.
+- The permanent exclusions (any gameplay change, content beyond the original, mobile, console and store builds) are
+  on the spec's **Never in the product** list, §2.2.
 
 ## 6. Current verified state
 - End-to-end re-verification passed: build and scripted run, every room reachable, mechanics unchanged (e5c25c5, U.HARE-T121).
@@ -43,3 +45,5 @@ A Unity 6 rebuild of the GameMaker 8.1 arcade shoot-'em-up *HARE* (*H.O.P., High
 ## 7. Decision record
 - 2026-11-27 — charter drafted from README/BIBLE/RECONSTRUCTION/tickets; Legion vote: Approve, plurality quorum reached, 9/9 voters answered, all Approve; no dissent (the rest had no provider key).
 - Triage: 3 open -> done 0, duplicate 0, wont-do 0, kept 3 (U.HARE-T133 bughunt reworded to a bounded task); new tasks 2 (Release play-through, owner sign-off).
+- 2026-11-30 — MAT-T360 consolidation: 11 open → done 0, superseded 0, wont-do 0, kept 11; spec: built 66, active 5,
+  next milestones 10 stories (MS-138). The complete product is in `docs/SPEC.md` (MAT-T379).
