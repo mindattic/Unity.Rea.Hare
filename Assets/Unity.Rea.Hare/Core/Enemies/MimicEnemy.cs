@@ -56,6 +56,11 @@ namespace Unity.Rea.Hare.Enemies
 
         protected override void StepEvent(float steps)
         {
+            if (World.Paused)
+            {
+                SpeedPxPerStep = 0f;
+                return;
+            }
             ImageAngle += Spin * steps;
             IllusionAngle = GmlMath.Wrap(IllusionAngle + Spin * steps);
             if (OutsideRoom(SizePx)) Direction -= 180f;

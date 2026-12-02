@@ -34,6 +34,11 @@ namespace Unity.Rea.Hare.Enemies
 
         protected override void StepEvent(float steps)
         {
+            if (World.Paused)
+            {
+                SpeedPxPerStep = 0f;
+                return;
+            }
             ImageAngle += SpinDegreesPerStep * steps;
             BackAngle = GmlMath.Wrap(BackAngle - SpinDegreesPerStep * steps);
             FadeIn(steps);
@@ -115,6 +120,11 @@ namespace Unity.Rea.Hare.Enemies
             if (Parent == null || Parent.IsDead)
             {
                 Die(EnemyDeathCause.Orphaned, 0, false, false);
+                return;
+            }
+            if (World.Paused)
+            {
+                SpeedPxPerStep = 0f;
                 return;
             }
             Teleport(Parent.Position);

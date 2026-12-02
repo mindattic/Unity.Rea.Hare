@@ -54,6 +54,11 @@ namespace Unity.Rea.Hare.Enemies
 
         protected override void StepEvent(float steps)
         {
+            if (World.Paused)
+            {
+                SpeedPxPerStep = 0f;
+                return;
+            }
             ImageAngle += Spin * steps;
             BackAngle = GmlMath.Wrap(BackAngle + (Spin + 1f) * steps);
             FadeIn(steps);

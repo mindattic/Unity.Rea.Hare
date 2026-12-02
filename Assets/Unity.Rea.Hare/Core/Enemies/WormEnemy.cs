@@ -124,6 +124,11 @@ namespace Unity.Rea.Hare.Enemies
 
         protected override void StepEvent(float steps)
         {
+            if (World.Paused)
+            {
+                SpeedPxPerStep = 0f;
+                return;
+            }
             ImageAngle += Spin * steps;
             BackAngle = GmlMath.Wrap(BackAngle - Spin * steps);
             if (OutsideRoom(SizePx)) Direction -= 180f;
@@ -233,6 +238,11 @@ namespace Unity.Rea.Hare.Enemies
 
         protected override void StepEvent(float steps)
         {
+            if (World.Paused)
+            {
+                SpeedPxPerStep = 0f;
+                return;
+            }
             ImageAngle += Spin * steps;
             BackAngle = GmlMath.Wrap(BackAngle - Spin * steps);
             if (Parent != null && !Parent.IsDead && Head != null && !Head.IsDead && DistanceToPointPx(Parent.Position) > RadiusPx)

@@ -86,6 +86,11 @@ namespace Unity.Rea.Hare.Enemies
 
         protected override void StepEvent(float steps)
         {
+            if (World.Paused)
+            {
+                SpeedPxPerStep = 0f;
+                return;
+            }
             ImageAngle += RotationDirection * steps;
             FadeIn(steps);
 
