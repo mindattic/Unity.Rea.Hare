@@ -85,8 +85,8 @@ namespace Unity.Rea.Hare.Weapons
     {
         /// <summary>shoot_flamer's flame.speed = 4, px a step; fired at Gml.Px(4) x 120 units a second (U.HARE-T88).</summary>
         public float FlameSpeed = 4f;
-        /// <summary>42 frames at image_speed 0.3, in seconds.</summary>
-        public float FlameLifetime = 42f / 0.3f / GameClock.StepsPerSecond;
+        /// <summary>41 frames (spr_powder_fire_0..40) at image_speed 0.3, in seconds.</summary>
+        public float FlameLifetime = 41f / 0.3f / GameClock.StepsPerSecond;
         /// <summary>spr_powder_fire's 100 px bbox, in units; scales with the flame.</summary>
         public float FlameRadius = 0.5f;
 
