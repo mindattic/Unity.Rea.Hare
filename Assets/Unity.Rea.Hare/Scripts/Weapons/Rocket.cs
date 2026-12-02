@@ -137,7 +137,10 @@ namespace Unity.Rea.Hare.Weapons
             Vector2 to = (Vector2)c.transform.position - (Vector2)transform.position;
             if (to.magnitude >= Gml.Px(LockOnRangePx)) return;
             float wanted = Mathf.Atan2(to.y, to.x) * Mathf.Rad2Deg;
-            SetDirection(Mathf.MoveTowardsAngle(Direction, wanted, TurnRateDegreesPerStep * steps));
+            // GML steps the angle by a fixed amount every step, unclamped, so it wobbles around the
+            // target rather than settling on it exactly (U.HARE-T263); Mathf.MoveTowardsAngle would clamp.
+            float delta = Mathf.DeltaAngle(Direction, wanted);
+            SetDirection(Direction + Mathf.Sign(delta) * TurnRateDegreesPerStep * steps);
         }
 
         /// <summary>GML instance_nearest(x, y, par_enemy).</summary>

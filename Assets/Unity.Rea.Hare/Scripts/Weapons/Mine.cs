@@ -141,7 +141,10 @@ namespace Unity.Rea.Hare.Weapons
             {
                 Vector2 to = (Vector2)enemy.transform.position - (Vector2)transform.position;
                 float wanted = Mathf.Atan2(to.y, to.x) * Mathf.Rad2Deg;
-                ImageAngle = Mathf.Repeat(Mathf.MoveTowardsAngle(ImageAngle, wanted, TurnRateDegreesPerStep * steps), 360f);
+                // GML steps the angle by a fixed amount every step, unclamped, so it wobbles around the
+                // target rather than settling on it exactly (U.HARE-T263); Mathf.MoveTowardsAngle would clamp.
+                float delta = Mathf.DeltaAngle(ImageAngle, wanted);
+                ImageAngle = Mathf.Repeat(ImageAngle + Mathf.Sign(delta) * TurnRateDegreesPerStep * steps, 360f);
                 transform.rotation = Quaternion.Euler(0f, 0f, ImageAngle);
                 Direction = Mathf.Repeat(wanted, 360f);
                 SpeedPxPerStep = ChaseSpeedPxPerStep;
