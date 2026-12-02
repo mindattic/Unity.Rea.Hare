@@ -175,7 +175,7 @@ namespace Unity.Rea.Hare.Rooms
                 controls.Dispose();
             }
             foreach (var action in Actions()) action?.Dispose();
-            if (controlsView != null) controlsView.Dispose();
+            CloseControls();
             if (panelSettings != null) Destroy(panelSettings);
         }
 
@@ -202,6 +202,7 @@ namespace Unity.Rea.Hare.Rooms
             // is open it takes the mouse and Esc; a key or click that ends a rebinding is the binding's, not the screen's.
             if (controlsView != null)
             {
+                if (director != null) director.SuspendMeta(controlsView.Busy);
                 if (controlsView.Busy) return;
                 if (escapeKey.WasPressedThisFrame())
                 {
@@ -529,6 +530,7 @@ namespace Unity.Rea.Hare.Rooms
             if (controlsView == null) return;
             controlsView.Dispose();
             controlsView = null;
+            if (director != null) director.SuspendMeta(false);
         }
 
         /// <summary>Opens the credits screen over the title.</summary>

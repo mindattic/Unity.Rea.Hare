@@ -37,6 +37,7 @@ namespace Unity.Rea.Hare.Flow
         double stepAccumulator;
         bool warnedLevelAdvance;
         int roomChangedFrame = -1;
+        bool metaSuspended;
 
         /// <summary>The director the game is running under; null outside the local game.</summary>
         public static RoomFlowDirector Active { get; private set; }
@@ -237,6 +238,29 @@ namespace Unity.Rea.Hare.Flow
 
         /// <summary>A command for the local seat: <c>Execute(new FadeToRoom(Seat, ...))</c>.</summary>
         public static PlayerId Seat => LocalSeat;
+
+        /// <summary>
+        /// Suspends (or resumes) Meta.Menu and Meta.Fullscreen, the two Meta actions this director reads every frame
+        /// regardless of room (U.HARE-T123): the controls screen calls this while a rebind listen is live
+        /// (<see cref="Unity.Rea.Hare.UI.ControlsView.Busy"/>), so the key being listened for - F1 among them,
+        /// Fullscreen's own default - does not also toggle the window or close the menu here while it is caught by
+        /// the rebind instead.
+        /// </summary>
+        public void SuspendMeta(bool suspended)
+        {
+            if (suspended == metaSuspended) return;
+            metaSuspended = suspended;
+            if (suspended)
+            {
+                controls.Meta.Menu.Disable();
+                controls.Meta.Fullscreen.Disable();
+            }
+            else
+            {
+                controls.Meta.Menu.Enable();
+                controls.Meta.Fullscreen.Enable();
+            }
+        }
 
         void Update()
         {
