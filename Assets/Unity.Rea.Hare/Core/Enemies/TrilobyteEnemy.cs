@@ -63,6 +63,11 @@ namespace Unity.Rea.Hare.Enemies
 
         protected override void StepEvent(float steps)
         {
+            if (World.Paused)
+            {
+                SpeedPxPerStep = 0f;
+                return;
+            }
             if (OutsideRoom(SizePx)) Direction -= 180f;
             if (!GmlMath.ANearB(ImageAngle, Direction, AlignToleranceDegrees))
             {
