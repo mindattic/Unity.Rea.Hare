@@ -9,13 +9,12 @@ namespace Unity.Rea.Hare.Enemies
         public static DebrisSpec Gib(IRandomSource rng, DebrisKind kind, Vec2 position)
         {
             int variant = kind == DebrisKind.MeatballGib ? rng.IRandom(1, 6) : kind == DebrisKind.WormGib ? rng.IRandom(1, 8) : 1;
-            return new DebrisSpec(kind, position, variant,
-                rng.IRandom(0, 359),
-                rng.IRandom(1, 3),
-                rng.IRandom(0, 359),
-                rng.IRandom(-5, 5),
-                1f,
-                0.001f * rng.IRandom(4, 10));
+            float direction = rng.IRandom(0, 359);
+            float imageAngle = rng.IRandom(0, 359);
+            float spin = rng.IRandom(-5, 5);
+            float speed = rng.IRandom(1, 3);
+            float fade = 0.001f * rng.IRandom(4, 10);
+            return new DebrisSpec(kind, position, variant, direction, speed, imageAngle, spin, 1f, fade);
         }
 
         /// <summary>GML meatball_gib / worm_gib(x, y): min-max gibs within 40 px of (x, y - 34). Returns how many.</summary>
