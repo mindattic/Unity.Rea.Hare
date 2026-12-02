@@ -33,8 +33,12 @@ namespace Unity.Rea.Hare.UI
             ("Gamepad", "Gamepad"),
         };
 
-        /// <summary>Actions not listed: they are not something a player presses.</summary>
-        static readonly HashSet<string> Unlisted = new HashSet<string> { "Player/Aim" };
+        /// <summary>
+        /// Actions not listed: Player/Aim is not something a player presses; Meta/Shield and Meta/Leap are
+        /// placeholder Meta bindings nothing reads (docs/BIBLE.md V7) - the real shield and leap are the Player
+        /// map's Boost/Brake and Leap, already listed under Player.
+        /// </summary>
+        static readonly HashSet<string> Unlisted = new HashSet<string> { "Player/Aim", "Meta/Shield", "Meta/Leap" };
 
         static readonly Color SlotColor = new Color(16f / 255f, 28f / 255f, 52f / 255f, 1f);
         static readonly Color SlotHover = new Color(24f / 255f, 44f / 255f, 78f / 255f, 1f);
