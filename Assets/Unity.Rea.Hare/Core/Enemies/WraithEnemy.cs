@@ -88,13 +88,18 @@ namespace Unity.Rea.Hare.Enemies
                     Debris(new DebrisSpec(DebrisKind.WraithBlur, Position, 0, dir, StunnedBlurSpeedPxPerStep, 0f, 0f,
                         BlurAlpha, BlurFadePerStep, dir > 90 && dir < 270 ? -1 : 1));
                 }
-                else Debris(new DebrisSpec(DebrisKind.WraithBlur, Position, 0, 0f, 0f, 0f, 0f, BlurAlpha, BlurFadePerStep, Facing));
+                else Debris(new DebrisSpec(DebrisKind.WraithBlur, Position, 0, 0f, 0f, 0f, 0f, BlurAlpha, BlurFadePerStep, 1));
                 blurAlarm = BlurEverySteps;
             }
         }
 
         protected override void StepEvent(float steps)
         {
+            if (World.Paused)
+            {
+                SpeedPxPerStep = 0f;
+                return;
+            }
             if (State != WraithState.Stunned)
             {
                 if (fadeIn)
