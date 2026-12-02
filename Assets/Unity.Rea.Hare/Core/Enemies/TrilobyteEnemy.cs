@@ -63,6 +63,11 @@ namespace Unity.Rea.Hare.Enemies
 
         protected override void StepEvent(float steps)
         {
+            if (World.Paused)
+            {
+                SpeedPxPerStep = 0f;
+                return;
+            }
             if (OutsideRoom(SizePx)) Direction -= 180f;
             if (!GmlMath.ANearB(ImageAngle, Direction, AlignToleranceDegrees))
             {
@@ -151,20 +156,20 @@ namespace Unity.Rea.Hare.Enemies
 
         protected override void Alarms(float steps)
         {
-            if (Ring(ref pingAlarm, steps))
+            if (Ring(ref armAlarm, steps))
             {
-                Emit(new MinePinged { At = Position });
-                pingAlarm = PingEverySteps;
+                IsActive = true;
+                Emit(new MineArmed { At = Position });
             }
             if (Ring(ref fuseAlarm, steps))
             {
                 Detonate(EnemyDeathCause.Fuse, Position, false);
                 return;
             }
-            if (Ring(ref armAlarm, steps))
+            if (Ring(ref pingAlarm, steps))
             {
-                IsActive = true;
-                Emit(new MineArmed { At = Position });
+                Emit(new MinePinged { At = Position });
+                pingAlarm = PingEverySteps;
             }
         }
 
