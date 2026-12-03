@@ -13,22 +13,22 @@ A Unity 6 rebuild of the GameMaker 8.1 arcade shoot-'em-up *HARE* (*H.O.P., High
 
 ## 2. The milestone: Unity.Rea.Hare faithful port {#milestone}
 - **Milestone:** MS-73, "Unity.Rea.Hare faithful playable port"
-- **Published means:** Development and Release Windows players at `R:\MindAttic\Apps\Unity.Rea.Hare\{Debug,Release}`
+- **Published means:** one Release Windows player at `<Release folder>\Unity.Rea.Hare\`
   (internal; not on a store).
 - **The natural stopping point:** the port is already built; this milestone confirms it as a deployed, playable,
   bug-fixed Release player that plays as the original did, then stops. Owner rule: resurrect the original
   faithfully, fix bugs only, never change the gameplay.
 
 ## 3. Done when (acceptance checks)
-1. build — `run.ps1 -Redeploy` builds both Windows players clean on main.
-2. exists — `R:\MindAttic\Apps\Unity.Rea.Hare\Release` holds a player that launches.
+1. build — `run.ps1 -Redeploy` (or /release) builds the Release Windows player clean on main.
+2. exists — `<Release folder>\Unity.Rea.Hare` holds a player that launches.
 3. signoff — the owner plays the Release player end to end: title, campaign through the levels, game over or victory.
 
 ## 4. Epics, in priority order
 | Priority | Epic (ticket) | What it delivers | Features |
 |---|---|---|---|
 | 900 | U.HARE-T138 Faithful port | Confirmed bugs fixed, a recorded Release play-through | U.HARE-T139 Port bug fixes (990), U.HARE-T140 Release play-through (980) |
-| 800 | U.HARE-T141 Windows release | Players deployed on R:, owner sign-off | U.HARE-T142 Players on R: (890), U.HARE-T143 Owner sign-off (880) |
+| 800 | U.HARE-T141 Windows release | Release player deployed, owner sign-off | U.HARE-T142 Release player deployed (890), U.HARE-T143 Owner sign-off (880) |
 
 ## 5. Out of scope (not before this milestone)
 - Deferred to the next milestone, MS-138 "Unity.Rea.Hare online: the whole game under one authority" (planned,
@@ -40,7 +40,7 @@ A Unity 6 rebuild of the GameMaker 8.1 arcade shoot-'em-up *HARE* (*H.O.P., High
 ## 6. Current verified state
 - End-to-end re-verification passed: build and scripted run, every room reachable, mechanics unchanged (e5c25c5, U.HARE-T121).
 - Control rebinding is built and tested (U.HARE-T120, T129, T130); one real bug left in it (U.HARE-T123).
-- The shared run menu deploys to R: (75d6643, MAT-T311); nothing is under R:\MindAttic\Apps yet.
+- The shared run menu deploys one flat Release player to `<Release folder>\Unity.Rea.Hare` (75d6643, MAT-T311; Release-only since MAT-T550); it has not been redeployed there yet.
 
 ## 7. Decision record
 - 2026-11-27 — charter drafted from README/BIBLE/RECONSTRUCTION/tickets; Legion vote: Approve, plurality quorum reached, 9/9 voters answered, all Approve; no dissent (the rest had no provider key).

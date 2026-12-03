@@ -24,7 +24,7 @@ stays exactly the original (BIBLE UH-LAW-7 and its Online target; AGENTS.md rule
 - The MindAttic Unity rebuild standard: engine-free Core, commands and events, every number in data, Input System
   with rebinding, Unity.Shared profiles, URP 2D, real UI.
 - Online play on the Unity.Multiplayer kit with one authority, beside an unchanged local game.
-- Development and Release Windows players on `R:\MindAttic\Apps\Unity.Rea.Hare`.
+- A Release Windows player at `<Release folder>\Unity.Rea.Hare` (Run Debug opens the project in the Unity Editor).
 ### 2.2 Never in the product
 - Any change or improvement to gameplay, controls feel or content: the owner rule is resurrect the original
   faithfully and fix bugs only (plainly broken original code is fixed and recorded in the BIBLE).
@@ -165,11 +165,11 @@ Confirmed bugs fixed and a recorded Release play-through that matches the origin
   RECONSTRUCTION records the run and no open gap.
 
 ### E5. Windows release — U.HARE-T141 — MS-73
-Players deployed on R: and the owner's sign-off; MS-73's polish-and-release epic.
+Release player deployed and the owner's sign-off; MS-73's polish-and-release epic.
 
 #### F5.1 Installed Windows players — U.HARE-T142 — MS-73
-- **S5.1.1 Debug and Release players deployed** — U.HARE-T137 — MS-73. Acceptance: `run.ps1 -Redeploy` puts both
-  players under `R:\MindAttic\Apps\Unity.Rea.Hare` and both launch.
+- **S5.1.1 Release player deployed** — U.HARE-T137 — MS-73. Acceptance: `run.ps1 -Redeploy` puts the
+  Release player at `<Release folder>\Unity.Rea.Hare` and it launches.
 
 #### F5.2 Owner sign-off — U.HARE-T143 — MS-73
 - **S5.2.1 Owner plays the Release player** — U.HARE-T145 — MS-73. OWNER ACTION: title, campaign through the levels,
@@ -210,7 +210,7 @@ in order (each `requires` the one before).
 
 #### F7.4 Polish and release — U.HARE-T250 — MS-138
 - **S7.4.1 Docs and players current** — U.HARE-T251 — MS-138. Acceptance: BIBLE, RECONSTRUCTION and overview describe
-  the finished online game, and `run.ps1 -Redeploy` deploys both players with Online.unity.
+  the finished online game, and `run.ps1 -Redeploy` deploys the Release player with Online.unity.
 - **S7.4.2 Owner plays online** — U.HARE-T252 — MS-138. OWNER ACTION: two Release players play a campaign level
   together and local play still plays as the original. Acceptance: the owner signs off the finished product.
 
