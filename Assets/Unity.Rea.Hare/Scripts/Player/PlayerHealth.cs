@@ -24,6 +24,8 @@ namespace Unity.Rea.Hare.Player
     {
         /// <summary>reset_player's audio_play_sound(sfx_flyover, 1, 0).</summary>
         public const string RespawnSound = "sfx_flyover";
+        /// <summary>The last life lost: the original went straight to its restart in silence (U.HARE-T270).</summary>
+        public const string GameOverSound = "sfx_bend";
 
         /// <summary>
         /// The loaded content's health/lives tuning (AGENTS.md rule 4); no longer an Inspector field. Read live,
@@ -154,6 +156,7 @@ namespace Unity.Rea.Hare.Player
                     break;
                 case GameEnded _:
                     GameOver?.Invoke();
+                    HareArt.Play(GameOverSound);
                     if (!Application.isPlaying) break;
                     if (GameRestart != null) GameRestart();
                     else if (reloadSceneOnGameOver) SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);

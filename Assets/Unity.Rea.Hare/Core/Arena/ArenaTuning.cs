@@ -396,6 +396,12 @@ namespace Unity.Rea.Hare.Arena
         public int LevelStartOutline = 2;
         /// <summary>obj_game's Step: audio_play_sound(sfx_beep, 1, 0) for each of a time limit's last seconds (U.HARE-T57).</summary>
         public string TimeLimitBeepSound = "sfx_beep";
+        /// <summary>The P key's pause: the original was silent, so a pause and its resume each get a click (U.HARE-T270).</summary>
+        public string PauseSound = "sfx_select";
+        /// <summary>The resume after <see cref="PauseSound"/> (U.HARE-T270).</summary>
+        public string ResumeSound = "sfx_switch_back";
+        /// <summary>set_level_complete was silent; the results panel now comes up with a chime (U.HARE-T270).</summary>
+        public string LevelCompleteSound = "sfx_coin";
         /// <summary>obj_level_results, set_level_complete's panel (U.HARE-T22).</summary>
         public LevelResultsDefinition Results = new LevelResultsDefinition();
         /// <summary>obj_healthbar, obj_weapon_gui, obj_energybar and obj_speedometer, the gameplay HUD (U.HARE-T25).</summary>

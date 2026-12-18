@@ -36,6 +36,7 @@ param(
     [switch]$Redeploy,
     [switch]$RunDebug,
     [switch]$RunRelease,
+    [switch]$RunTour,
     [switch]$DryRun,
     [Parameter(ValueFromRemainingArguments = $true)][string[]]$AppArgs = @()
 )
@@ -44,6 +45,7 @@ $ErrorActionPreference = 'Stop'
 # The override block: every key is optional; delete what you don't need. See deploy-lib.ps1's header for each key.
 $Override = @{
     Exe       = 'Unity.Rea.Hare.exe'
+    Tour      = @('--tour')
     DebugArgs = @()                             # the player's only flag, -demo, is a scripted capture run, not a dev mode
     Plan      = @{ Kind = 'unity'; Project = $PSScriptRoot }
 }
@@ -67,5 +69,5 @@ function Find-DeployLib {
 }
 
 . (Find-DeployLib)
-Invoke-AppRun -Repo $PSScriptRoot -Redeploy:$Redeploy -RunDebug:$RunDebug -RunRelease:$RunRelease -DryRun:$DryRun `
+Invoke-AppRun -Repo $PSScriptRoot -Redeploy:$Redeploy -RunDebug:$RunDebug -RunRelease:$RunRelease -RunTour:$RunTour -DryRun:$DryRun `
     -AppArgs $AppArgs -Override $Override

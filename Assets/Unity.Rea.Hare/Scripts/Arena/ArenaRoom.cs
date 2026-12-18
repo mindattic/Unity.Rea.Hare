@@ -555,6 +555,7 @@ namespace Unity.Rea.Hare.Arena
                     Clock.Tick(); // obj_healthbar's alarm: seconds += 1 ... strTime
                     break;
                 case Unity.Rea.Hare.Session.LevelCompleted completed:
+                    HareAudio.Play(content.Arena.LevelCompleteSound);
                     ShowResults(); // set_level_complete: instance_create(0,0, obj_level_results) at (screen_width/2, screen_height/4)
                     LevelCompleted?.Invoke(completed.Level);
                     break;
@@ -720,7 +721,11 @@ namespace Unity.Rea.Hare.Arena
             var meta = controls.Meta;
             if (meta.Map.WasPressedThisFrame()) Play(State.Execute(new ToggleMinimap(Seat)));
             if (meta.Debug.WasPressedThisFrame()) RunSession(new ToggleDebug(Seat));
-            if (meta.Pause.WasPressedThisFrame()) RunSession(new TogglePause(Seat));
+            if (meta.Pause.WasPressedThisFrame())
+            {
+                RunSession(new TogglePause(Seat));
+                HareAudio.Play(Session.IsPaused ? content.Arena.PauseSound : content.Arena.ResumeSound);
+            }
             if (meta.Units.WasPressedThisFrame())
             {
                 RunSession(new ToggleUnits(Seat));
