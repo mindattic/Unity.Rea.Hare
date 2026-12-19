@@ -62,6 +62,14 @@ namespace Unity.Rea.Hare.Demo
             var go = new GameObject("TourRun");
             DontDestroyOnLoad(go);
             go.AddComponent<TourRun>();
+            KeepWindowed(RoomFlowDirector.Active);
+        }
+
+        // U.HARE-T273: the startup room's window_set_fullscreen(true) would take the launcher's 1920x1080 window
+        // to the whole desktop, so the recording saw only a corner of it; the tour stays in the window it was given.
+        static void KeepWindowed(RoomFlowDirector director)
+        {
+            if (director != null) director.SetFullscreen = _ => { };
         }
 
         void OnEnable()
@@ -125,6 +133,7 @@ namespace Unity.Rea.Hare.Demo
             tour = null;
             piloting = false;
             RemoveDevices();
+            if (RoomFlowDirector.Active != null) RoomFlowDirector.Active.SetFullscreen = value => Screen.fullScreen = value;
             Debug.Log("[Unity.Rea.Hare] Tour stopped: real input (" + by + ") took over.");
             enabled = false;
         }
@@ -138,6 +147,7 @@ namespace Unity.Rea.Hare.Demo
                 yield return null;
             }
             var director = RoomFlowDirector.Active;
+            KeepWindowed(director);
             yield return Settle(director, director.Flow.Current.Value);
 
             while (true)
