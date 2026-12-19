@@ -2,7 +2,7 @@
 # Unity.Rea.Hare
 
 <!-- mindattic:showcase -->
-**[&#9654; Watch the tour and see screenshots on mindattic.com](https://mindattic.com/projects/unity-rea-hare/)**
+[![Unity.Rea.Hare tour](https://mindattic.com/projects/unity-rea-hare/shots/unity-rea-hare-shot-00.jpg)](https://mindattic.com/projects/unity-rea-hare/)
 <!-- /mindattic:showcase -->
 
 Robo-rabbit low-orbit shoot-'em-up, rebuilt in Unity from the original GML (gmlHARE/gmlRabbit) prototypes
